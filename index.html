@@ -29,6 +29,155 @@
   .skill-source { padding-left: 56px; }
 }
 </style>
+<style id="calculus-style">
+/* Calculus graph-paper theme: navy + paper white, derivative orange, integral green.
+   Visual override only — remaps the existing light/dark color classes, no markup or logic changes. */
+:root {
+  --calc-navy: #14264c;
+  --calc-navy-deep: #0b1730;
+  --calc-paper: #fbfaf5;
+  --calc-orange: #e86a17;
+  --calc-orange-bright: #ff8a3d;
+  --calc-green: #1a936f;
+  --calc-sans: Inter, "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif;
+  --calc-serif: Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", serif;
+  --calc-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+body { background-color: var(--calc-paper); font-family: var(--calc-serif); }
+h1, h2, h3, h4, button, input, select, textarea { font-family: var(--calc-sans); }
+code, pre, kbd, samp { font-family: var(--calc-mono); }
+#root h1 { letter-spacing: -0.01em; }
+#root h1 span { color: #dd650f; }
+#root a { text-decoration-color: var(--calc-orange); text-underline-offset: 3px; }
+#root a:hover { color: var(--calc-orange); }
+#root ::selection { background-color: rgba(232, 106, 23, 0.30); }
+#root input:focus { border-color: var(--calc-orange); box-shadow: 0 0 0 4px rgba(232, 106, 23, 0.22); }
+
+/* Millimeter graph paper on the page root (light: navy lines on paper; dark: paper lines on deep navy) */
+#root > div[class~="bg-[#F8FAFB]"] {
+  background-color: var(--calc-paper);
+  background-image:
+    linear-gradient(rgba(20, 38, 76, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 38, 76, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(20, 38, 76, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 38, 76, 0.13) 1px, transparent 1px);
+  background-size: 10px 10px, 10px 10px, 50px 50px, 50px 50px;
+}
+#root > div[class~="bg-[#0F1115]"] {
+  background-color: var(--calc-navy-deep);
+  background-image:
+    linear-gradient(rgba(251, 250, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 250, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(rgba(251, 250, 245, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 250, 245, 0.10) 1px, transparent 1px);
+  background-size: 10px 10px, 10px 10px, 50px 50px, 50px 50px;
+}
+/* Retire the old decorative 44px grid; recolor the soft radial glows to orange/green */
+[class*="bg-[linear-gradient"] { background-image: none; }
+[class*="bg-[radial-gradient"] {
+  background-image: radial-gradient(circle at center, rgba(232, 106, 23, 0.10), transparent 65%);
+}
+
+/* Cards: paper surface, navy hairline, quiet shadow, orange/green top rule */
+.skill-card { border-top: 3px solid var(--calc-orange); border-radius: 14px; }
+.skill-list > *:nth-child(even) .skill-card { border-top-color: var(--calc-green); }
+
+/* ---- Palette remap: backgrounds ---- */
+[class~="bg-white"] { background-color: #fffdf7; }
+[class~="bg-[#F8FAFB]"] { background-color: var(--calc-paper); }
+[class~="bg-[#F9FAFB]"] { background-color: #f4f1e7; }
+[class~="bg-[#F3F4F6]"] { background-color: #ece7d8; }
+[class~="bg-[#F1F5F9]"] { background-color: #e9edf6; }
+[class~="bg-[#E2E8F0]"] { background-color: #dbe2ef; }
+[class~="bg-[#E5E7EB]"] { background-color: #d5dcea; }
+[class~="bg-[#FFFBEB]"] { background-color: #fdf0e2; }
+[class~="bg-[#111827]"] { background-color: var(--calc-navy); }
+[class~="bg-black"] { background-color: var(--calc-navy-deep); }
+[class~="bg-[#0F1115]"] { background-color: #081226; }
+[class~="bg-[#151A28]"] { background-color: #122240; }
+[class~="bg-[#1A2232]"] { background-color: #16294d; }
+[class~="bg-[#1E2533]"] { background-color: #1a2c52; }
+[class~="bg-[#1E293B]"] { background-color: #1d3159; }
+[class~="bg-[#2E374A]"] { background-color: #2a3f6b; }
+[class~="bg-[#F59E0B]"] { background-color: var(--calc-orange); }
+[class~="bg-[#FBBF24]"] { background-color: var(--calc-orange-bright); }
+[class~="bg-[#22C55E]"] { background-color: var(--calc-green); }
+[class~="bg-[#3B82F6]"] { background-color: var(--calc-green); }
+[class~="bg-[#94A3B8]"] { background-color: #8fa1bd; }
+[class~="hover:bg-black"]:hover { background-color: var(--calc-orange); }
+[class~="hover:bg-[#F9FAFB]"]:hover { background-color: #f4f1e7; }
+[class~="hover:bg-[#F1F5F9]"]:hover { background-color: #e9edf6; }
+[class~="hover:bg-[#222A3A]"]:hover { background-color: #243a68; }
+
+/* ---- Palette remap: text ---- */
+[class~="text-[#111827]"], [class~="text-[#0F172A]"], [class~="text-[#0F1115]"] { color: var(--calc-navy); }
+[class~="text-[#374151]"] { color: #2c3a57; }
+[class~="text-[#475569]"], [class~="text-[#64748B]"], [class~="text-[#6B7280]"] { color: #54627e; }
+[class~="text-[#9CA3AF]"] { color: #68758e; }
+[class~="text-[#94A3B8]"] { color: #a8b6cf; }
+[class~="text-[#CBD5E1]"] { color: #d7e0f0; }
+[class~="text-[#E2E8F0]"] { color: #eef2fa; }
+[class~="text-[#F1F5F9]"] { color: var(--calc-paper); }
+[class~="text-[#92400E]"] { color: #9a4a0d; }
+[class~="text-[#FDE68A]"] { color: #ffd9ae; }
+[class~="text-[#F59E0B]"] { color: #c2540e; }
+[class~="text-[#FBBF24]"] { color: var(--calc-orange-bright); }
+[class~="hover:text-[#111827]"]:hover { color: var(--calc-navy); }
+[class~="hover:text-[#E2E8F0]"]:hover { color: #eef2fa; }
+[class~="group-hover:text-[#111827]"] { color: inherit; }
+.group:hover [class~="group-hover:text-[#111827]"] { color: var(--calc-navy); }
+.group:hover [class~="group-hover:text-[#E2E8F0]"] { color: #eef2fa; }
+[class~="placeholder:text-[#9CA3AF]"]::placeholder { color: #68758e; }
+[class~="placeholder:text-[#94A3B8]"]::placeholder { color: #a8b6cf; }
+
+/* ---- Palette remap: borders, rings, gradients ---- */
+[class~="border-[#E5E7EB]"], [class~="border-[#E2E8F0]"] { border-color: #c9d2e4; }
+[class~="border-[#D1D5DB]"], [class~="border-[#CBD5E1]"] { border-color: #aebbd2; }
+[class~="border-[#F1F5F9]"] { border-color: #eef2fa; }
+[class~="border-[#FDE68A]"] { border-color: #f2c49b; }
+[class~="border-[#111827]"], [class~="border-black"] { border-color: var(--calc-navy); }
+[class~="border-[#9CA3AF]"] { border-color: #68758e; }
+[class~="border-[#2E374A]"] { border-color: #2c4470; }
+[class~="border-[#334155]"] { border-color: #38507e; }
+[class~="border-[#475569]"] { border-color: #4a628f; }
+[class~="border-[#22C55E]"] { border-color: var(--calc-green); }
+[class~="border-[#3B82F6]"] { border-color: var(--calc-orange); }
+[class~="hover:border-[#111827]"]:hover, [class~="hover:border-black"]:hover { border-color: var(--calc-orange); }
+[class~="hover:border-[#D1D5DB]"]:hover { border-color: #8fa1bd; }
+[class~="hover:border-[#9CA3AF]"]:hover { border-color: #54627e; }
+[class~="hover:border-[#475569]"]:hover { border-color: #5b76a8; }
+[class~="hover:border-[#3B4255]"]:hover { border-color: #46639c; }
+[class~="hover:border-[#F1F5F9]"]:hover { border-color: var(--calc-paper); }
+[class~="focus:border-[#111827]"]:focus { border-color: var(--calc-navy); }
+[class~="focus:border-[#3B82F6]"]:focus { border-color: var(--calc-orange); }
+[class~="focus:ring-[#111827]/10"]:focus { --tw-ring-color: rgba(20, 38, 76, 0.14); }
+[class~="focus:ring-[#3B82F6]/20"]:focus { --tw-ring-color: rgba(232, 106, 23, 0.25); }
+[class~="border-violet-500/20"] { border-color: rgba(232, 106, 23, 0.35); }
+[class~="from-violet-500/20"] {
+  --tw-gradient-from: rgba(232, 106, 23, 0.22) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(232, 106, 23, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+[class~="to-fuchsia-500/20"] { --tw-gradient-to: rgba(26, 147, 111, 0.22) var(--tw-gradient-to-position); }
+[class~="from-[#334155]"] {
+  --tw-gradient-from: #38507e var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(56, 80, 126, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+[class~="via-[#2E374A]"] {
+  --tw-gradient-to: rgba(44, 68, 112, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #2c4470 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+[class~="from-[#D1D5DB]"] {
+  --tw-gradient-from: #aebbd2 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(174, 187, 210, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+[class~="via-[#E5E7EB]"] {
+  --tw-gradient-to: rgba(201, 210, 228, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #c9d2e4 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+</style>
 </head>
 <body>
   <div id="root"></div>
